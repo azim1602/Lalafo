@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.product_name }} - Lalafo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f4f4f4;
+            padding-top: 60px;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-bottom: 1px solid #e8e8e8;
+            padding: 15px 20px;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #f4f4f4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #999;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #ff6b6b;
+        }
+
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .image-section {
+            position: relative;
+        }
+
+        .product-image-large {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image-large {
+            color: #ccc;
+            font-size: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .no-image-large::before {
+            content: '📷';
+            font-size: 64px;
+        }
+
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .product-header {
+            border-bottom: 1px solid #f4f4f4;
+            padding-bottom: 20px;
+        }
+
+        .product-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+
+        .product-date {
+            font-size: 13px;
+            color: #999;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .product-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .spec-item {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #f4f4f4;
+        }
+
+        .spec-label {
+            font-size: 14px;
+            color: #999;
+            min-width: 140px;
+        }
+
+        .spec-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .condition-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            background: #e6f7ed;
+            color: #00a651;
+        }
+
+        .badge-used {
+            background: #ffe6e6;
+            color: #ff6b6b;
+        }
+
+        .description-section {
+            margin-top: 10px;
+        }
+
+        .description-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .description-text {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .contact-section {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        .contact-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .phone-number {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .phone-number::before {
+            content: '📞';
+            font-size: 24px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+        }
+
+        .btn-secondary:hover {
+            background: #fff5f5;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: #f4f4f4;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .location-badge::before {
+            content: '📍';
+        }
+
+        @media (max-width: 968px) {
+            .product-detail {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .product-title {
+                font-size: 24px;
+            }
+
+            .product-price {
+                font-size: 30px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px 10px;
+            }
+
+            .product-detail {
+                padding: 15px;
+            }
+
+            .product-title {
+                font-size: 20px;
+            }
+
+            .product-price {
+                font-size: 26px;
+            }
+
+            .spec-label {
+                min-width: 110px;
+                font-size: 13px;
+            }
+
+            .spec-value {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <a href="/" class="logo">🛒 Lalafo</a>
+            <a href="/" class="back-btn">
+                ← Назад к объявлениям
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="/">Главная</a> › <a href="/">Все объявления</a> › {{ product.product_name }}
+        </div>
+
+        <div class="product-detail">
+            <div class="image-section">
+                <div class="product-image-large">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+                    {% else %}
+                        <div class="no-image-large">Нет изображения</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="product-header">
+                    <h1 class="product-title">{{ product.product_name }}</h1>
+                    <div class="product-price">{{ product.price }} сом</div>
+                    <div class="product-date">📅 Размещено {{ product.create_data|date:"d.m.Y в H:i" }}</div>
+                    <div class="location-badge">Бишкек</div>
+                </div>
+
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Состояние</div>
+                        <div class="spec-value">
+                            {% if product.product_type %}
+                                <span class="condition-badge badge-new">✨ Новый</span>
+                            {% else %}
+                                <span class="condition-badge badge-used">🔄 Б/у</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="description-section">
+                    <h2 class="description-title">Описание</h2>
+                    <p class="description-text">{{ product.description }}</p>
+                </div>
+
+                <div class="contact-section">
+                    <h3 class="contact-title">Контактная информация</h3>
+                    <div class="phone-number">{{ product.phon_number }}</div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="{% url 'product_update' product.pk %}" class="btn btn-primary">
+                        ✏️ Изменить
+                    </a>
+                    <a href="{% url 'product_delete' product.pk %}" class="btn btn-danger">
+                        🗑️ Удалить
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
